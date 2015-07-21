@@ -1,33 +1,30 @@
 ## Installation 
 
-To do this tutorial, we'll be using a [c9](https//c9.io) environment.  I made this decision because we're all already familiar with it and it has a minimal installation footprint on your local machine.  This saves us (again) from the hassle of configuring install environments on laptops that may be underpowered or largely for personal use.
+For this tutorial we'll be using a Vagrant managed VM bundled with the sample application we'll be working on.  While I initially intended to use a [Cloud 9](http://c9.io) environment, it turns out running both a Jetty servlet with Fedora/Solr installed and a rails server requires more than 512 MB of memory.  
 
-To begin, sign into c9 and navigate to your dashboard.  From there, you should click the large 'new workspace' button and build a workspace with a name/description/access policy of your choosing **that uses the provided 'Rails' template**.  
+To begin, ensure that you are using Vagrant version 1.7.2 and VirtualBox 4.3.28 on your local machine.  Once these dependencies are in place, run the following commands in a directory of your choosing to clone down the project, start the VM, and ssh in.
 
-Once you've hit the create button, c9 will build your workspace and eventually redirect you to it.  From here, we install the version of Ruby that tapas_rails currently uses, set it as our default, and clone down the project we'll be working in for the rest of the tutorial.   
-
-Note that I'll need to invite you to the sample_hydra_app on bitbucket for this to work, so remind me to do this if I don't.
-
-````
-rvm install 2.0.0-p481
-rvm --default use 2.0.0-p481
-git clone https://jbuckle_@bitbucket.org/jbuckle_/sample_hydra_app.git
-cd sample_hydra_app
-bundle install
-rake db:schema:load
+````sh
+$ git clone https://#{YOUR_BITBUCKET_USERNAME}@bitbucket.org/jbuckle_/sample_hydra_app.git
+$ cd sample_hydra_app 
+$ vagrant up 
+$ vagrant ssh
 ````
 
-These steps install the correct version of ruby, clone down our project, install its dependencies, and setup the database.  Note two interesting things about this: 
+Note that all commands from hereon out assume that you are ssh'd into your VM unless explicitly stated otherwise. 
 
-1. Instead of generating our development database by running ````rake db:migrate````, we use ````rake db:schema:load````.  This builds the database by examining db/schema.rb instead of running all defined migrations in order.  For projects with a large number of migrations, attempting to build a database from scratch with rake db:migrate is both slow and error prone, so while it would probably be fine to do in this case it's good to get in the habit of using db:schema:load when doing a new build.  
-2. No test database setup.  In older versions of Rails you would run ````rake db:test:prepare```` to instantiate your test db but now Rails automatically handles creating it and updating it when pending schema migrations are detected.
+Before proceeding, we have to install the correct version of Ruby and perform some Rails-but-not-Hydra specific installation steps.  These are listed below: 
 
-## Local Fedora/Solr setup 
-
-Now that our application is good to go, we need to install local Fedora and Solr instances to develop against.  Fortunately Hydra makes this very easy.  To begin, run the following command: 
-
+````sh
+~ $ rbenv install 2.0.0-p481 
+~ $ cd /vagrant 
+/vagrant $ gem install bundler --no-ri --no-rdoc
+/vagrant $ bundle install --without production
+/vagrant $ rake db:schema:load
+/vagrant $ rake test
 ````
-rails g hydra:jetty
-rake jetty:config
-````
+
+If everything worked, your test suite should pass.  There are two things that shouldn't seem familiar in the command block above.  The first is the use of ````rbenv install````.  [Rbenv](https://github.com/sstephenson/rbenv) is a tool for switching between ruby versions on a system.  We are using rbenv here because it is what was already installed on the base box I found.  The second interesting thing is the ````rake db:schema:load```` command.  Unlike ````rake db:migrate````, which alters the database by executing every pending migration in chronological order, the schema load command reads from Rails.root/db/schema.rb to generate the database in one pass.  Because migrations are slow and flaky when run in large numbers, it is recommended that you get in the habit of using db:schema:load when creating a fresh database for an existing application.  
+
+
 
