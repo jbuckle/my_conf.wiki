@@ -1,4 +1,4 @@
-## Installation 
+## General Installation 
 
 For this tutorial we'll be using a Vagrant managed VM bundled with the sample application we'll be working on.  While I initially intended to use a [Cloud 9](http://c9.io) environment, it turns out running both a Jetty servlet with Fedora/Solr installed and a rails server requires more than 512 MB of memory.  
 
@@ -26,5 +26,14 @@ Before proceeding, we have to install the correct version of Ruby and perform so
 
 If everything worked, your test suite should pass.  There are two things that shouldn't seem familiar in the command block above.  The first is the use of ````rbenv install````.  [Rbenv](https://github.com/sstephenson/rbenv) is a tool for switching between ruby versions on a system.  We are using rbenv here because it is what was already installed on the base box I found.  The second interesting thing is the ````rake db:schema:load```` command.  Unlike ````rake db:migrate````, which alters the database by executing every pending migration in chronological order, the schema load command reads from Rails.root/db/schema.rb to generate the database in one pass.  Because migrations are slow and flaky when run in large numbers, it is recommended that you get in the habit of using db:schema:load when creating a fresh database for an existing application.  
 
+## Jetty Installation
 
+The next step is to ensure that local versions of Fedora and Solr are available for use throughout the rest of the tutorial.  Fortunately Hydra provides an easy way to do this.  Run the following command - 
 
+````sh
+/vagrant $ rails g hydra:jetty 
+````
+
+This invokes a rails generator that creates a jetty/ directory off your application root.  This directory contains all of the code necessary to run a [Jetty Servlet](http://www.eclipse.org/jetty/) hosting Fedora and Solr.  In addition, the inclusion of the jettywrapper gem in our Gemfile gives us access to a number of rake tasks that handle basic administration of this servlet.  To see these, execute ````rake -T | grep ' jetty'````<sup>1</sup>.
+
+<sub>1: We do a ````grep ' jetty'```` instead of the much more obvious/natural ````grep jetty```` to filter out the rake hydra:jetty:sometask tasks provided by the Hydra gem.  The fact that a separate gem is required to get access to commands that start/stop the jetty server has caused me about five minutes of frustration on every new Hydra project I've started, including this one. </sub>
