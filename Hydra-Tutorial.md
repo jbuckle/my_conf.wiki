@@ -14,5 +14,11 @@ rvm --default use 2.0.0-p481
 git clone https://jbuckle_@bitbucket.org/jbuckle_/sample_hydra_app.git
 cd sample_hydra_app
 bundle install
-rake db:migrate
+rake db:schema:load
 ````
+
+These steps install the correct version of ruby, clone down our project, install its dependencies, and setup the database.  Note two interesting things about this: 
+
+1. Instead of generating our development database by running ````rake db:migrate````, we use ````rake db:schema:load````.  This builds the database by examining db/schema.rb instead of running all defined migrations in order.  For projects with a large number of migrations, attempting to build a database from scratch with rake db:migrate is both slow and error prone, so while it would probably be fine to do in this case it's good to get in the habit of using db:schema:load when doing a new build.  
+2. No test database setup whatsoever.  In older versions of Rails you would run ````rake db:test:prepare```` to instantiate your test db but now Rails automatically handles creating it and updating it when pending schema migrations are detected.
+
