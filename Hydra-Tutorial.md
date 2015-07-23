@@ -54,7 +54,12 @@ irb(main) > ActiveFedora::SolrService.query('*:*')
 irb(main) > 
 ````
 
-Assuming everything worked, you should get back an empty array (like above).  Exit the rails console. 
+Assuming everything worked, you should get back an empty array (like above).  Congratulations!  You now have all of the infrastructure needed to do local development with Hydra<sup>2</sup>.   
 
+You are now ready to move on to the next step of the tutorial.  Before beginning with the open-ended exercises associated with this, we will walk through a number of finger exercises that familiarize you with the new components of the Hydra system.  
+
+[Goto Finger Exercises](github.com/jbuckle/my_conf/wiki/Hydra-Tutorial-Finger-Exercises/)
 
 <sub>1: We do a ````grep ' jetty'```` instead of the much more obvious/natural ````grep jetty```` to filter out the rake hydra:jetty:sometask tasks provided by the Hydra gem.  The fact that a separate gem is required to get access to commands that start/stop the jetty server has caused me about five minutes of frustration on every new Hydra project I've started, including this one. </sub>
+
+<sub>2: In the interest of time, I actually did do a fair amount of work with the VM and the application codebase that readers of this tutorial were not obliged to replicate.  I have compiled the steps I took and why they were necessary in [a separate wiki page](# TODO). 
