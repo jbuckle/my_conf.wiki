@@ -36,4 +36,25 @@ The next step is to ensure that local versions of Fedora and Solr are available 
 
 This invokes a rails generator that creates a jetty/ directory off your application root.  This directory contains all of the code necessary to run a [Jetty Servlet](http://www.eclipse.org/jetty/) hosting Fedora and Solr.  In addition, the inclusion of the jettywrapper gem in our Gemfile gives us access to a number of rake tasks that handle basic administration of this servlet.  To see these, execute ````rake -T | grep ' jetty'````<sup>1</sup>.
 
+If everything has worked, you should now be able to execute the following command -
+
+````sh
+/vagrant $ rake jetty:start
+````
+
+and get some output indicating that jetty has started rather than an error message.  To verify that everything is working correctly, we'll log into the rails console and run a single command that touches our new Solr instance.  
+
+````sh 
+/vagrant $ rails console 
+irb(main) > ActiveFedora::SolrService.query('*:*') 
+.
+.
+.
+[]
+irb(main) > 
+````
+
+Assuming everything worked, you should get back an empty array (like above).  Exit the rails console. 
+
+
 <sub>1: We do a ````grep ' jetty'```` instead of the much more obvious/natural ````grep jetty```` to filter out the rake hydra:jetty:sometask tasks provided by the Hydra gem.  The fact that a separate gem is required to get access to commands that start/stop the jetty server has caused me about five minutes of frustration on every new Hydra project I've started, including this one. </sub>
