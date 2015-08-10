@@ -19,6 +19,7 @@ Before proceeding, we have to install the correct version of Ruby and perform so
 ~ $ rbenv install 2.0.0-p481 
 ~ $ cd /vagrant 
 ~ $ sudo yum install unzip --assumeyes
+~ $ sudo yum install java-1.8.0-openjdk --assumeyes
 /vagrant $ gem install bundler --no-ri --no-rdoc
 /vagrant $ bundle install --without production
 /vagrant $ rake db:schema:load
