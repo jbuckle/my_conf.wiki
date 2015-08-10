@@ -44,7 +44,7 @@ If everything has worked, you should now be able to execute the following comman
 /vagrant $ rake jetty:start
 ````
 
-and get some output indicating that jetty has started rather than an error message.  To verify that everything is working correctly, we'll log into the rails console and run a single command that touches our new Solr instance.  
+and get some output indicating that jetty has started rather than an error message.  To verify that everything is working correctly, we'll log into the rails console and run a single command that touches our new Solr instance.  Note that you should wait 10-15 seconds after starting jetty to run these commands.      
 
 ````sh 
 /vagrant $ rails console 
