@@ -1,9 +1,3 @@
-## Introduction
-
-While I do think that collaborative exercises will be more engaging than more reading + individual work, there are some basics you should have before attempting the exercises that comprise the rest of this tutorial.  This page will present these as concisely as possible.  Do note that significant google-fu may be necessary to complete the tutorial even after reading this.  
-
-## Hydra from 30,000 Feet
-
 Described simply, Hydra is a framework for interacting with two backend services that have distinct but  overlapping areas of responsibility.  These two services are the [Fedora Repository](http://www.fedora-commons.org/) and [Apache Solr](http://lucene.apache.org/solr/).  Almost everything that the Hydra framework implements revolves around easing interaction from Rails with these components.    
 
 ### Fedora 
