@@ -18,8 +18,8 @@ Before proceeding, we have to install the correct version of Ruby and perform so
 ````sh
 ~ $ rbenv install 2.0.0-p481 
 ~ $ cd /vagrant 
-~ $ sudo yum install unzip --assumeyes
-~ $ sudo yum install java-1.8.0-openjdk --assumeyes
+/vagrant $ sudo yum install unzip --assumeyes
+/vagrant $ sudo yum install java-1.8.0-openjdk --assumeyes
 /vagrant $ gem install bundler --no-ri --no-rdoc
 /vagrant $ bundle install --without production
 /vagrant $ rake db:schema:load
@@ -36,7 +36,7 @@ The next step is to ensure that local versions of Fedora and Solr are available 
 /vagrant $ rails g hydra:jetty 
 ````
 
-This invokes a rails generator that creates a jetty/ directory off your application root.  This directory contains all of the code necessary to run a [Jetty Servlet](http://www.eclipse.org/jetty/) hosting Fedora and Solr.  In addition, the inclusion of the jettywrapper gem in our Gemfile gives us access to a number of rake tasks that handle basic administration of this servlet.  To see these, execute ````rake -T | grep ' jetty'````<sup>1</sup>.
+This invokes a rails generator that creates a jetty/ directory off your application root.  This directory contains all of the code necessary to run a [Jetty Servlet](http://www.eclipse.org/jetty/) hosting Fedora and Solr.  In addition, the inclusion of the jettywrapper gem in our Gemfile gives us access to a number of rake tasks that handle basic administration of this servlet.  To see these, execute ````rake -T | grep ' jetty'````[^1].
 
 If everything has worked, you should now be able to execute the following command -
 
@@ -56,12 +56,12 @@ irb(main) > ActiveFedora::SolrService.query('*:*')
 irb(main) > 
 ````
 
-Assuming everything worked, you should get back an empty array (like above).  Congratulations!  You now have all of the infrastructure needed to do local development with Hydra<sup>2</sup>.   
+Assuming everything worked, you should get back an empty array (like above).  Congratulations!  You now have all of the infrastructure needed to do local development with Hydra[^2].   
 
-You are now ready to move on to the next step of the tutorial.  Before beginning with the open-ended exercises associated with this, we will walk through a number of finger exercises that familiarize you with the new components of the Hydra system.  
+You are now ready to move on to the next step of the tutorial.  Before beginning with the open-ended exercises that comprise the majority of the work you'll be doing, we'll walk through a number of finger exercises that familiarize you with the new components of the Hydra system.  
 
 [Goto Finger Exercises](github.com/jbuckle/my_conf/wiki/Hydra-Tutorial-Finger-Exercises/)
 
-<sub>1: We do a ````grep ' jetty'```` instead of the much more obvious/natural ````grep jetty```` to filter out the rake hydra:jetty:sometask tasks provided by the Hydra gem.  The fact that a separate gem is required to get access to commands that start/stop the jetty server has caused me about five minutes of frustration on every new Hydra project I've started, including this one. </sub>
+[^1]: We do a ````grep ' jetty'```` instead of the much more obvious/natural ````grep jetty```` to filter out the ````rake hydra:jetty:sometask```` tasks provided by the Hydra gem.  The fact that a separate gem is required to get access to commands that start/stop the jetty server has caused me about five minutes of frustration on every new Hydra project I've started, including this one.
 
-<sub>2: In the interest of time, I actually did do a fair amount of work with the VM and the application codebase that readers of this tutorial were not obliged to replicate.  I have compiled the steps I took and why they were necessary in [a separate wiki page](# TODO). 
+[^2]: In the interest of time, I actually did do a fair amount of work with the VM and the application codebase that readers of this tutorial were not obliged to replicate.  I have compiled the steps I took and why they were necessary in [a separate wiki page](# TODO). 
